@@ -49,6 +49,7 @@
     "reselect": "^4.0.0"
   },
   "resolutions": {
+    "cross-spawn": "7.1.0",
     "**/ansi-regex": "^5.0.1",
     "**/glob-parent": "^6.0.0",
     "**/loader-utils": "^2.0.4",
