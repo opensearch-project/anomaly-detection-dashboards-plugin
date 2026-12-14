@@ -29,7 +29,7 @@ import { useDispatch } from 'react-redux';
 import { Datum } from '@elastic/charts';
 import React from 'react';
 import { TIME_RANGE_OPTIONS } from '../../Dashboard/utils/constants';
-import { get, isEmpty } from 'lodash';
+import { get, isEmpty, uniqueId } from 'lodash';
 import { AD_DOC_FIELDS } from '../../../../server/utils/constants';
 import { ALL_CUSTOM_AD_RESULT_INDICES } from '../../utils/constants';
 import { searchResults } from '../../../redux/reducers/anomalyResults';
@@ -42,6 +42,7 @@ export interface AnomaliesDistributionChartProps {
 export const AnomaliesDistributionChart = (
   props: AnomaliesDistributionChartProps
 ) => {
+  const [chartId] = useState(() => uniqueId('anomaliesDistribution_'));
   const dispatch = useDispatch();
   const location = useLocation();
   const MDSQueryParams = getDataSourceFromURL(location);
@@ -170,7 +171,7 @@ export const AnomaliesDistributionChart = (
           <EuiFlexItem grow={false}>
             {isEmpty(anomalyDistribution) ? null : (
               <div className="anomalies-distribution-sunburst">
-                <Chart>
+                <Chart id={chartId}>
                   <Partition
                     id="Anomalies by index and detector"
                     data={anomalyDistribution}

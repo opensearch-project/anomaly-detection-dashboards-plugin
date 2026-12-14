@@ -46,7 +46,7 @@ import {
   CHART_COLORS,
   FEATURE_CHART_THEME,
 } from '../../utils/constants';
-import { get } from 'lodash';
+import { get, uniqueId } from 'lodash';
 import { ENTITY_COLORS } from '../../../DetectorResults/utils/constants';
 
 interface FeatureChartProps {
@@ -72,6 +72,7 @@ interface FeatureChartProps {
 }
 
 export const FeatureChart = (props: FeatureChartProps) => {
+  const [chartId] = useState(() => uniqueId('featureChart_'));
   const getDisabledChartBackground = () =>
     darkModeEnabled() ? '#25262E' : '#F0F0F0';
 
@@ -182,7 +183,7 @@ export const FeatureChart = (props: FeatureChartProps) => {
          * By setting the key prop here, the chart will re-mount whenever the
          * feature data has changed.
          */}
-        <Chart key={`${featureData}`}>
+        <Chart id={chartId} key={`${featureData}`}>
           <Settings
             showLegend
             showLegendExtra={false}

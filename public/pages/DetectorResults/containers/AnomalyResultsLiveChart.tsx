@@ -44,7 +44,7 @@ import {
   prepareDataForLiveChart,
   getQueryParamsForLiveAnomalyResults,
 } from '../../utils/anomalyResultUtils';
-import { get } from 'lodash';
+import { get, uniqueId } from 'lodash';
 import {
   CHART_FIELDS,
   LIVE_CHART_CONFIG,
@@ -66,6 +66,7 @@ interface AnomalyResultsLiveChartProps {
 export const AnomalyResultsLiveChart = (
   props: AnomalyResultsLiveChartProps
 ) => {
+  const [chartId] = useState(() => uniqueId('anomalyResultsLiveChart_'));
   const dispatch = useDispatch();
   const location = useLocation();
   const MDSQueryParams = getDataSourceFromURL(location);
@@ -305,7 +306,7 @@ export const AnomalyResultsLiveChart = (
                     }}
                   />
                 ) : null}
-                <Chart>
+                <Chart id={chartId}>
                   <Settings theme={LIVE_ANOMALY_CHART_THEME} />
                   <LineAnnotation
                     id="annotationNow"
