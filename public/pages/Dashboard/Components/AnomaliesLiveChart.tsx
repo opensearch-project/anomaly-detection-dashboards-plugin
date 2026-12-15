@@ -26,7 +26,7 @@ import {
   //@ts-ignore
   EuiStat,
 } from '@elastic/eui';
-import { get, isEmpty } from 'lodash';
+import { get, isEmpty, uniqueId } from 'lodash';
 import moment, { Moment } from 'moment';
 import ContentPanel from '../../../components/ContentPanel/ContentPanel';
 import {
@@ -73,6 +73,7 @@ interface LiveTimeRangeState {
 const MAX_LIVE_DETECTORS = 10;
 
 export const AnomaliesLiveChart = (props: AnomaliesLiveChartProps) => {
+  const [chartId] = useState(() => uniqueId('anomaliesLiveChart_'));
   const dispatch = useDispatch();
   const location = useLocation();
   const MDSQueryParams = getDataSourceFromURL(location);
@@ -348,7 +349,7 @@ export const AnomaliesLiveChart = (props: AnomaliesLiveChartProps) => {
                   opacity: 1,
                 }}
               >
-                <Chart>
+                <Chart id={chartId}>
                   <Settings
                     // hide legend if there only exists anomalies with 0 anomaly grade
                     showLegend={!isEmpty(liveAnomalyData)}

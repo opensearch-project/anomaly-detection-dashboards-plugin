@@ -33,7 +33,7 @@ import {
   EuiText,
   EuiCallOut,
 } from '@elastic/eui';
-import { forEach, get } from 'lodash';
+import { forEach, get, uniqueId } from 'lodash';
 import moment from 'moment';
 import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
@@ -122,6 +122,7 @@ interface AnomalyDetailsChartProps {
 
 export const AnomalyDetailsChart = React.memo(
   (props: AnomalyDetailsChartProps) => {
+    const [chartId] = useState(() => uniqueId('anomalyDetailsChart_'));
     const dispatch = useDispatch();
     const location = useLocation();
     const MDSQueryParams = getDataSourceFromURL(location);
@@ -582,7 +583,7 @@ export const AnomalyDetailsChart = React.memo(
                   </EuiFlexItem>
                 </EuiFlexGroup>
               ) : (
-                <Chart key={`${zoomedAnomalies}`}>
+                <Chart id={chartId} key={`${zoomedAnomalies}`}>
                   <Settings
                     showLegend
                     showLegendExtra={false}
